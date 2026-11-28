@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Current</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f9faf7; color: #233b31; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: clamp(70px, 16vh, 160px) 30px 60px; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: #56826b; font-size: 11px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #6da586; }
+    h1 { margin: 22px 0 12px; color: #173f30; font-size: clamp(42px, 7vw, 64px); font-weight: 600; letter-spacing: -.055em; line-height: 1.05; }
+    p { margin: 0; color: #798b7f; font-size: 16px; line-height: 1.6; }
+    form { display: flex; align-items: center; gap: 14px; margin-top: 38px; padding: 0 18px; height: 60px; background: white; border: 1px solid #e1e9e1; border-radius: 13px; box-shadow: 0 8px 30px #203a270a; }
+    form:focus-within { border-color: #8ebba2; box-shadow: 0 0 0 3px #e1f0e5; }
+    svg { flex: 0 0 auto; color: #8aa094; }
+    input { width: 100%; border: 0; outline: 0; background: transparent; color: #263a2e; font: inherit; font-size: 15px; }
+    input::placeholder { color: #a4b1a8; }
+    .enter { font-size: 12px; color: #9eada2; white-space: nowrap; }
+    .links-label { margin: 48px 0 14px; color: #8a9b8f; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .links { display: grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: 10px; }
+    a { color: #41614e; text-decoration: none; padding: 14px; border: 1px solid #e2eae3; border-radius: 9px; background: #fff; font-size: 13px; }
+    a strong, a small { display:block; } a small { color:#8a9b8f; font-size:11px; margin-top:6px; line-height:1.4; } @media(max-width:560px) { .links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    a:hover { border-color: #adcab7; background: #f4faf5; }
+    a:focus-visible { outline: 2px solid #609d7c; outline-offset: 3px; }
+    footer { margin-top: 90px; color: #a8b5aa; font-size: 12px; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :root[data-theme="dark"] body { background:#18201b; color:#dceade; }
+    :root[data-theme="dark"] h1 { color:#e1f1e4; }
+    :root[data-theme="dark"] p, :root[data-theme="dark"] .links-label { color:#9aac9e; }
+    :root[data-theme="dark"] form, :root[data-theme="dark"] a { background:#26322a; border-color:#3b4c3f; color:#c8dfcd; }
+    :root[data-theme="dark"] input { color:#e4efe5; }
+    :root[data-theme="dark"] a:hover { background:#304237; }
+    @media (prefers-color-scheme:dark) {
+      :root[data-theme="system"] { color-scheme:dark; }
+      :root[data-theme="system"] body { background:#18201b; color:#dceade; }
+      :root[data-theme="system"] h1 { color:#e1f1e4; }
+      :root[data-theme="system"] p, :root[data-theme="system"] .links-label { color:#9aac9e; }
+      :root[data-theme="system"] form, :root[data-theme="system"] a { background:#26322a; border-color:#3b4c3f; color:#c8dfcd; }
+      :root[data-theme="system"] input { color:#e4efe5; }
+      :root[data-theme="system"] a:hover { background:#304237; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><span class="dot"></span> A space for focused work</div>
+    <h1>Follow the question.</h1>
+    <p>Find a paper, check a proof, or explore an idea.</p>
+    <form id="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="query" aria-label="Search or enter address" placeholder="Search the web or enter an address" autocomplete="off" autofocus><span class="enter">↵</span></form>
+    <div class="links-label">Research starting points</div>
+    <div class="links"><a href="https://arxiv.org/"><strong>arXiv ↗</strong><small>Papers and preprints</small></a><a href="https://scholar.google.com/"><strong>Google Scholar ↗</strong><small>Literature search</small></a><a href="https://math.stackexchange.com/"><strong>Math Stack Exchange ↗</strong><small>Questions and proofs</small></a><a href="https://mathworld.wolfram.com/"><strong>MathWorld ↗</strong><small>Mathematical reference</small></a><a href="https://oeis.org/"><strong>OEIS ↗</strong><small>Integer sequences</small></a><a href="https://en.wikipedia.org/"><strong>Wikipedia ↗</strong><small>General reference</small></a></div>
+    <footer>Make room for deep work.</footer>
+  </main>
+  <script>
+    window.setTheme = theme => { document.documentElement.dataset.theme = theme; };
+    document.getElementById('search').addEventListener('submit', event => { event.preventDefault(); window.ipc.postMessage(JSON.stringify({action: 'navigate', value: document.getElementById('query').value})); });
+  </script>
+</body>
+</html>
